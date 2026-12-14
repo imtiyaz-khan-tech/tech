@@ -3829,8 +3829,9 @@ function openColumnsInTextTools(columsArray, _this){
             lines.push(item[columfield]);
             i++;
         }
-
+        
         console.log('$lines: ',lines);
+        localStorage.removeItem('column_data');
         localStorage.setItem('column_data',lines.join('\n'));
 
         window.open('https://imtiyaz-khan-tech.github.io/tech/text-tool?data=column', '_blank');
