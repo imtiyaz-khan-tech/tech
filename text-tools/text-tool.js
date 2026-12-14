@@ -12,6 +12,13 @@ $(document).ready(function() {
         countNum();
     }
 
+    let url = new URL(window.location.href);
+    let data = url.searchParams.get('data');
+    console.log('$data: ',data);
+    if(data && data == 'column'){
+        $('.txt_1').val(localStorage.getItem('column_data'));
+    }
+
     /* $('.txt_1').val(`10-AZ-2020
 01-AZ-2021
 04-AZ-2021

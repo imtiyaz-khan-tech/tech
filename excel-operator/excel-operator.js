@@ -43,6 +43,12 @@ $(document).on('click', '.btn', function(e) {
     } else if (btn == 'Include Columns') {
         let columsArray = $('.txt_area').val().split('\n');
         includeColumns(columsArray);
+    } else if (btn == 'Copy Lines') {
+        let columsArray = $('.txt_area').val().split('\n').filter(Boolean);
+        copyLines(columsArray, $(this));
+    } else if (btn == 'Open Column In Text Tools') {
+        let columsArray = $('.txt_area').val().split('\n').filter(Boolean);
+        openColumnsInTextTools(columsArray, $(this));
     } else if (btn == 'extract-exeptions') {
         extractExeptions();
     } else if (btn == 'temporary-task') {
@@ -3784,6 +3790,51 @@ function pasteExcel2() {
         console.log('$error message: ', err.message);
         alert(err.message + ' - Use Paste Special');
     });
+}
+
+function copyLines(columsArray, _this){
+    
+    if(columsArray.length == 1){
+
+        let columfield = columsArray.at(0);
+        console.log('$columfield: ',columfield);
+
+        let i = 0;
+        let lines = [];
+        while(i < excelJson_top.length){
+            let item = excelJson_top[i];
+            lines.push(item[columfield]);
+            i++;
+        }
+
+        console.log('$lines: ',lines);
+
+        copyToCLipboard_TimeOut(lines.join('\n'), _this, _this.text().trim(), 1000, 'Copied.');
+        $('.txt_area').val(`'${lines.join("','")}'`);
+
+    }
+}
+
+function openColumnsInTextTools(columsArray, _this){
+    
+    if(columsArray.length == 1){
+
+        let columfield = columsArray.at(0);
+        console.log('$columfield: ',columfield);
+
+        let i = 0;
+        let lines = [];
+        while(i < excelJson_top.length){
+            let item = excelJson_top[i];
+            lines.push(item[columfield]);
+            i++;
+        }
+
+        console.log('$lines: ',lines);
+        localStorage.setItem('column_data',lines.join('\n'));
+
+        window.open('https://imtiyaz-khan-tech.github.io/tech/text-tool?data=column', '_blank');
+    }
 }
 
 function includeColumns(columsArray){
